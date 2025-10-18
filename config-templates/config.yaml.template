@@ -1,0 +1,62 @@
+# 小智服务器配置文件模板
+# 复制此文件到 xiaozhi-esp32-server/main/xiaozhi-server/data/.config.yaml 并修改
+
+# 服务器配置
+server:
+  host: "0.0.0.0"  # 允许局域网访问，0.0.0.0表示监听所有网络接口
+  port: 8000       # 服务器端口
+
+# 选中的功能模块
+selected_module:
+  LLM: "LLM: OllamaLLM"           # 大语言模型: OllamaLLM(本地) 或 ChatGLM(云端)
+  ASR: "ASR: SenseVoiceASR"       # 语音识别: SenseVoiceASR
+  TTS: "TTS: SenseVoiceTTS"       # 语音合成: SenseVoiceTTS
+  VAD: "VAD: SileroVAD"           # 语音活动检测
+  Intent: "Intent: LLMIntent"     # 意图识别
+
+# 大语言模型配置
+OllamaLLM:
+  base_url: "http://127.0.0.1:11434"  # Ollama服务地址
+  model_name: "qwen2:0.5b"            # 模型名称，适合树莓派5的轻量级模型
+  temperature: 0.7                   # 生成温度
+  max_tokens: 512                    # 最大token数
+
+# 云端LLM配置示例 (需要API密钥)
+ChatGLM:
+  api_key: "your_api_key_here"       # 替换为您的API密钥
+  model: "glm-4"                     # 模型版本
+  base_url: "https://open.bigmodel.cn/api/paas/v4/"
+
+# 语音识别配置
+SenseVoiceASR:
+  model_dir: "../../SenseVoiceSmall"  # 模型目录路径
+
+# 语音合成配置
+SenseVoiceTTS:
+  model_dir: "../../SenseVoiceSmall"  # 模型目录路径
+
+# 语音活动检测配置
+SileroVAD:
+  threshold: 0.5                     # 检测阈值
+  min_speech_duration_ms: 250        # 最小语音持续时间
+  speech_pad_ms: 30                  # 语音填充时间
+
+# 意图识别配置
+LLMIntent:
+  system_prompt: "你是一个意图识别助手，请分析用户输入的意图。"  # 系统提示
+
+# 其他配置
+log:
+  level: "INFO"                       # 日志级别: DEBUG, INFO, WARNING, ERROR
+  file: "logs/xiaozhi.log"           # 日志文件路径
+
+# 设备配置
+device:
+  audio_sample_rate: 16000           # 音频采样率
+  audio_channels: 1                  # 音频通道数
+  audio_sample_width: 2              # 音频样本宽度
+
+# 网络配置
+websocket:
+  ping_interval: 30                  # WebSocket ping间隔(秒)
+  ping_timeout: 10                   # WebSocket ping超时(秒)
